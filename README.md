@@ -70,5 +70,8 @@ void loop() {
     delay(500);
   }
 }
+
+<img width="902" height="767" alt="748412585-a9ba97e0-6839-4f1d-a073-b6a90df9f2b4" src="https://github.com/user-attachments/assets/e4aec12b-0076-4a74-8cba-778a24274231" />
+
 Result 
 The relay, servo and stepper motor are controlled using appropriate driver interfaces. 
