@@ -29,14 +29,46 @@ Procedure
 2)	Sweep the servo between 0 and 180 degrees. 
 3)	Rotate the stepper 100 steps clockwise and 100 steps counter-clockwise. 
 4)	Add a push button that starts the sequence. 
-Program / Logic 
+Program / Logic
+cpp
+// Combined actuator demonstration - Arduino
 
+#include <Servo.h>
+#include <Stepper.h>
 
+const int RELAY = 7;
+const int BUTTON = 6;
 
+Servo gate;
 
+const int stepsPerRev = 2048;
+Stepper motor(stepsPerRev, 2, 4, 3, 5);
 
+void setup() {
+  pinMode(RELAY, OUTPUT);
+  pinMode(BUTTON, INPUT_PULLUP);
 
+  gate.attach(9);
+  gate.write(0);
 
+  motor.setSpeed(10);
+}
 
+void loop() {
+  if (digitalRead(BUTTON) == LOW) {
+    digitalWrite(RELAY, HIGH);  // Check if your relay module is active LOW
+
+    gate.write(90);
+    motor.step(256);
+
+    delay(1000);
+
+    motor.step(-256);
+    gate.write(0);
+
+    digitalWrite(RELAY, LOW);
+    delay(500);
+  }
+}
 Result 
 The relay, servo and stepper motor are controlled using appropriate driver interfaces. 
